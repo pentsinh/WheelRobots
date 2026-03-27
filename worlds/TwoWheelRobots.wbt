@@ -1,0 +1,169 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/Floor.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/Parquetry.proto"
+
+WorldInfo {
+  contactProperties [
+    ContactProperties {
+      rollingFriction 0.01 0.1 0
+    }
+  ]
+}
+Viewpoint {
+  fieldOfView 1.2
+  orientation -0.24703952162357817 0.10436422221600421 0.963368872175784 2.3685782732032954
+  position 0.8098889559848429 -1.293616662332125 0.9598624348216769
+}
+Floor {
+  translation 0 0 -0.001
+  size 12 8
+  appearance Parquetry {
+    type "light strip"
+    textureTransform TextureTransform {
+      scale 0.4 0.4
+    }
+  }
+}
+RectangleArena {
+  translation 0.0108032 0.356442 4.44089e-16
+  floorSize 5 5
+  floorAppearance PBRAppearance {
+    baseColorMap ImageTexture {
+      url [
+        "map.png"
+      ]
+    }
+    roughness 1
+    metalness 0
+    textureTransform TextureTransform {
+      scale 0.1 0.1
+    }
+  }
+  wallThickness 0.02
+}
+TexturedBackgroundLight {
+}
+DEF Robot Robot {
+  translation -0.01593997519030487 0.007865677213851145 -0.0005045939563931706
+  rotation 0.01995013589576842 -0.07006683148534999 0.9973427852064424 0.5253807787142172
+  children [
+    Gyro {
+      translation 0 0 0.1
+      name "TWRGyro"
+    }
+    InertialUnit {
+      translation 0 0 0.1
+      name "InertialUnit"
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        position 2.602206178932423
+        axis 0 1 0
+        anchor 0 -0.08 0.04
+      }
+      device [
+        RotationalMotor {
+          name "LeftMotor"
+        }
+      ]
+      endPoint Solid {
+        translation -3.142651342711931e-05 -0.08000020029764963 0.040047948411410635
+        rotation 0.191769088741209 0.6942590648753154 -0.6937066868942658 2.762360510967733
+        children [
+          DEF LeftWheelShape Shape {
+            appearance PBRAppearance {
+              baseColor 0.74902 0.74902 0.74902
+              baseColorMap ImageTexture {
+                url [
+                  "wheel.png"
+                ]
+              }
+              roughness 1
+              metalness 0
+            }
+            geometry Cylinder {
+              height 0.02
+              radius 0.04
+            }
+          }
+        ]
+        name "LeftWheel"
+        boundingObject USE LeftWheelShape
+        physics Physics {
+        }
+        linearVelocity -5.802288821941476e-07 -3.3534761395280345e-07 9.90786196514059e-07
+        angularVelocity 6.522332228238721e-08 -1.1363825476453176e-07 -2.8470303513842148e-08
+      }
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        position -0.5367774272328826
+        axis 0 1 0
+        anchor 0 0.08 0.04
+      }
+      device [
+        RotationalMotor {
+          name "RightMotor"
+        }
+      ]
+      endPoint Solid {
+        translation 3.130264308670208e-05 0.07999999967522221 0.03995196091701743
+        rotation 0.9319329849319553 -0.2565205087086435 0.25631648446339705 1.6404383885215976
+        children [
+          DEF RightWheelShape Shape {
+            appearance PBRAppearance {
+              baseColor 0.74902 0.74902 0.74902
+              baseColorMap ImageTexture {
+                url [
+                  "wheel.png"
+                ]
+              }
+              roughness 1
+              metalness 0
+            }
+            geometry Cylinder {
+              height 0.02
+              radius 0.04
+            }
+          }
+        ]
+        name "RightWheel"
+        boundingObject USE RightWheelShape
+        physics Physics {
+        }
+        linearVelocity -5.792909444711871e-07 -3.3480614527587705e-07 9.907329865560455e-07
+        angularVelocity 6.62064544582537e-08 -1.1533782908296872e-07 -2.836826511128207e-08
+      }
+    }
+    Solid {
+      translation 0 0 0.1
+      children [
+        DEF BodyShape Shape {
+          appearance PBRAppearance {
+            baseColor 0 0 1
+            roughness 1
+            metalness 0
+          }
+          geometry Box {
+            size 0.1 0.12 0.1
+          }
+        }
+      ]
+      name "Body"
+    }
+  ]
+  boundingObject Pose {
+    translation 0 0 0.1
+    children [
+      USE BodyShape
+    ]
+  }
+  physics Physics {
+  }
+  controller "my_controller"
+  linearVelocity -0.018032790905857146 -0.010421811926417661 -0.0007275007322393285
+  angularVelocity 0.17374040328868104 -0.30060773987730516 -0.00020184017161655038
+}
